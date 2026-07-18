@@ -1,19 +1,22 @@
-const express = require('express');
-const movieRoutes = require('../routes/movieRoutes');
-const cors = require('cors');
+const express = require("express");
+const cors = require("cors");
+const movieRoutes = require("../routes/movieRoutes");
 
 const app = express();
 
 app.use(express.json());
 app.use(cors());
 
-app.use('/api/movies', movieRoutes);
+app.use("/api/movies", movieRoutes);
 
-// 404 Handler
+app.get("/", (req, res) => {
+    res.send("Backend Running");
+});
+
 app.use((req, res) => {
     res.status(404).json({
         success: false,
-        message: 'Route Not Found !!!'
+        message: "Route Not Found !!!"
     });
 });
 

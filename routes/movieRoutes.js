@@ -1,4 +1,4 @@
-const express = require('express');
+const express = require("express");
 
 const {
     sendMovies,
@@ -6,15 +6,13 @@ const {
     createMovie,
     updateMovie,
     removeMovie
-} = require('../controllers/movieController');
+} = require("../controllers/movieController");
 
 const router = express.Router();
 
-// MOVIE ROUTES CRUD
-
-router.post("", createMovie);
-router.get("", sendMovies);
+router.get("/", sendMovies);
 router.get("/:id", sendMovieById);
+router.post("/", createMovie);
 router.patch("/:id", updateMovie);
 router.delete("/:id", removeMovie);
 
